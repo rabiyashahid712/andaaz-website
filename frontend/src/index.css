@@ -1,0 +1,72 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400;1,500;1,600;1,700&display=swap');
+
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+.hero-heading {
+  /* font-family: 'Bricolage Grotesque', sans-serif; */
+  font-family: 'Poppins', sans-serif;
+}
+
+.cormorant-italic {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide {
+  animation: slideIn 0.5s ease-in-out;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 20s linear infinite;
+}
+
+/* FIFTH SECTION BACKGROUND IMAGE */
+.fifth-pattern {
+  background-image: url('/p1.png');
+  background-repeat: repeat;
+  background-size: 300px auto;
+  background-position: center;
+}
+
+/* FOOTER BACKGROUND IMAGE */
+.footer-pattern {
+  background-image: url('/p2.png');
+  background-repeat: repeat;
+  background-size: 300px auto;
+  background-position: center;
+}
