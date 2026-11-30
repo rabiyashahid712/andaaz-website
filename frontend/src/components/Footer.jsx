@@ -15,23 +15,23 @@ function Footer() {
         {/* NAVIGATION TABS */}
         <nav className="grid grid-cols-6 md:flex md:flex-wrap md:justify-center justify-items-center items-center gap-x-2 md:gap-x-4 gap-y-5 mt-8 md:mt-6 w-full max-w-[400px] md:max-w-none">
 
-          <a href="/" className="col-span-2 text-[15px] md:text-[16px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
+          <a href="/" className="col-span-2 text-[14px] md:text-[15px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
             HOME
           </a>
 
-          <a href="/about" className="col-span-2 text-[15px] md:text-[16px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
+          <a href="/about" className="col-span-2 text-[14px] md:text-[15px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
             ABOUT
           </a>
 
-          <a href="/shop" className="col-span-2 text-[15px] md:text-[16px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
+          <a href="/shop" className="col-span-2 text-[14px] md:text-[15px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
             SHOP
           </a>
 
-          <a href="/collections" className="col-span-3 text-[15px] md:text-[16px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
+          <a href="/collections" className="col-span-3 text-[14px] md:text-[15px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
             COLLECTIONS
           </a>
 
-          <a href="/contact" className="col-span-3 text-[15px] md:text-[16px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
+          <a href="/contact" className="col-span-3 text-[14px] md:text-[15px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
             CONTACT
           </a>
 
