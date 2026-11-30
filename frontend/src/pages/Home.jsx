@@ -118,7 +118,7 @@ function Home() {
 
           <p className="text-white/85 text-xs sm:text-sm md:text-base max-w-[310px] sm:max-w-xl leading-6 md:leading-7 mb-6 md:mb-9">
             Discover men's trousers crafted for effortless comfort,
-            refined style and a perfect fit for every occasion.
+            refined <br /> style and a perfect fit for every occasion.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 md:gap-4">
