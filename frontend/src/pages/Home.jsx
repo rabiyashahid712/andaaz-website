@@ -92,7 +92,7 @@ function Home() {
         <img
           src="/hero-image-5.png"
           alt="Men's trousers collection"
-          className="hero-image absolute inset-0 w-full h-full object-cover object-[60%_center] md:object-center"
+          className="hero-image absolute inset-0 w-full h-full object-cover object-[50%_center] md:object-center"
         />
 
         <div className="absolute inset-0 z-[5] bg-black/20"></div>
