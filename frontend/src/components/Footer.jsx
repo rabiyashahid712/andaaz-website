@@ -10,12 +10,12 @@ function Footer() {
           <img
             src="/logo-transparent-cream.png"
             alt="Brand Logo"
-            className="w-24 sm:w-28 md:w-45 h-auto object-contain"
+            className="w-32 sm:w-36 md:w-45 h-auto object-contain"
           />
         </a>
 
         {/* NAVIGATION TABS */}
-        <nav className="w-full max-w-[420px] md:max-w-none flex flex-wrap justify-center items-center gap-x-6 gap-y-4 md:gap-12 mt-6 md:mt-5">
+        <nav className="grid grid-cols-3 md:flex md:flex-wrap justify-items-center items-center gap-x-3 gap-y-5 md:gap-12 mt-6 md:mt-5 w-full max-w-[380px] md:max-w-none">
 
           <a href="/" className="text-[11px] sm:text-[12px] md:text-[14px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
             HOME
