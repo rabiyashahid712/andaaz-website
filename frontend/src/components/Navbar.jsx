@@ -92,7 +92,7 @@ function Navbar() {
         <img
           src="/logo-transparent-cream.png"
           alt="Store Logo"
-          className="w-14 sm:w-16 md:w-28 lg:w-28 h-auto object-contain"
+          className="w-14 sm:w-16 md:w-40 lg:w-28 h-auto object-contain"
         />
       </Link>
 
