@@ -1,4 +1,3 @@
-
 import AnnouncementBar from "../components/Announcementbar";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -92,10 +91,11 @@ function Home() {
       {/* HERO SECTION */}
       <section className="relative w-full h-[550px] sm:h-[600px] md:h-[700px] bg-black overflow-hidden">
 
+        {/* Mobile: model at 52% | Desktop: center (same as before) */}
         <img
           src="/hero-image-5.png"
           alt="Men's trousers collection"
-          className="hero-image absolute inset-0 w-full h-full object-cover object-center"
+          className="hero-image absolute inset-0 w-full h-full object-cover object-[52%_50%] sm:object-center"
         />
 
         <div className="absolute inset-0 z-[5] bg-black/20"></div>
@@ -116,9 +116,10 @@ function Home() {
             style.
           </h1>
 
+          {/* Mobile: 3 lines (br hidden on mobile) */}
           <p className="text-white/85 text-xs sm:text-sm md:text-base max-w-[310px] sm:max-w-xl leading-6 md:leading-7 mb-6 md:mb-9">
             Discover men's trousers crafted for effortless comfort,
-            refined <br /> style and a perfect fit for every occasion.
+            refined <br className="hidden sm:block" /> style and a perfect fit for every occasion.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 md:gap-4">
@@ -130,9 +131,10 @@ function Home() {
               SHOP TROUSERS
             </Link>
 
+            {/* Hidden on mobile, visible from sm and up */}
             <Link
               to="/shop"
-              className="border border-white/70 text-white px-5 sm:px-7 py-3 sm:py-4 rounded-lg text-[10px] sm:text-[12px] tracking-[1px] sm:tracking-[1.5px] uppercase transition-all duration-300 hover:bg-[#D6C7AA] hover:border-[#D6C7AA] hover:text-[#282828]"
+              className="hidden sm:block border border-white/70 text-white px-5 sm:px-7 py-3 sm:py-4 rounded-lg text-[10px] sm:text-[12px] tracking-[1px] sm:tracking-[1.5px] uppercase transition-all duration-300 hover:bg-[#D6C7AA] hover:border-[#D6C7AA] hover:text-[#282828]"
             >
               EXPLORE COLLECTION
             </Link>
@@ -161,10 +163,11 @@ function Home() {
               VIEW ALL
             </Link>
 
+            {/* Arrows hidden on mobile */}
             <button
               onClick={() => setSlideIndex(0)}
               disabled={slideIndex === 0}
-              className="text-[#282828] hover:text-[#D6C7AA] disabled:opacity-30 transition-all duration-300 cursor-pointer"
+              className="hidden sm:block text-[#282828] hover:text-[#D6C7AA] disabled:opacity-30 transition-all duration-300 cursor-pointer"
               aria-label="Previous products"
             >
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none"
@@ -178,7 +181,7 @@ function Home() {
             <button
               onClick={() => setSlideIndex(1)}
               disabled={slideIndex === 1}
-              className="text-[#282828] hover:text-[#D6C7AA] disabled:opacity-30 transition-all duration-300 cursor-pointer"
+              className="hidden sm:block text-[#282828] hover:text-[#D6C7AA] disabled:opacity-30 transition-all duration-300 cursor-pointer"
               aria-label="Next products"
             >
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none"
@@ -192,20 +195,18 @@ function Home() {
           </div>
         </div>
 
-        {/* RESPONSIVE PRODUCT CAROUSEL */}
+        {/* PRODUCTS: mobile = 2 per row grid, sm and up = slider (same as before) */}
         <div className="overflow-hidden -mx-2">
 
           <div
-            className="flex w-[250%] sm:w-[166.666%] md:w-[125%] transition-transform duration-500 ease-in-out"
-            style={{
-              transform: `translateX(-${slideIndex * (100 / 5)}%)`,
-            }}
+            className="grid grid-cols-2 gap-y-8 w-full sm:flex sm:gap-y-0 sm:w-[166.666%] md:w-[125%] sm:[transform:translateX(var(--slide))] transition-transform duration-500 ease-in-out"
+            style={{ "--slide": `-${slideIndex * (100 / 5)}%` }}
           >
 
             {products.map((product) => (
               <div
                 key={product.id}
-                className="w-[40%] sm:w-[30%] md:w-1/5 shrink-0 px-2"
+                className="w-full sm:w-[30%] md:w-1/5 sm:shrink-0 px-2"
               >
 
                 <div className="relative w-full aspect-[3/4] overflow-hidden bg-[#F5F5F5] group">
