@@ -1,7 +1,7 @@
 function Footer() {
   return (
     <footer className="w-full footer-pattern text-white">
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-6 pt-24 pb-8 sm:pt-24 md:pt-16 md:pb-10 flex flex-col items-center">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-6 pt-14 pb-8 sm:pt-14 md:pt-10 md:pb-10 flex flex-col items-center">
 
         {/* LOGO */}
         <a href="/" className="block">
@@ -13,25 +13,25 @@ function Footer() {
         </a>
 
         {/* NAVIGATION TABS */}
-        <nav className="grid grid-cols-6 md:flex md:flex-wrap justify-items-center items-center gap-x-2 md:gap-x-4 gap-y-5 mt-8 md:mt-6 w-full max-w-[400px] md:max-w-none">
+        <nav className="grid grid-cols-6 md:flex md:flex-wrap md:justify-center justify-items-center items-center gap-x-2 md:gap-x-4 gap-y-5 mt-8 md:mt-6 w-full max-w-[400px] md:max-w-none">
 
-          <a href="/" className="col-span-2 text-[15px] md:text-[17px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
+          <a href="/" className="col-span-2 text-[15px] md:text-[16px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
             HOME
           </a>
 
-          <a href="/about" className="col-span-2 text-[15px] md:text-[17px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
+          <a href="/about" className="col-span-2 text-[15px] md:text-[16px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
             ABOUT
           </a>
 
-          <a href="/shop" className="col-span-2 text-[15px] md:text-[17px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
+          <a href="/shop" className="col-span-2 text-[15px] md:text-[16px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
             SHOP
           </a>
 
-          <a href="/collections" className="col-span-3 text-[15px] md:text-[17px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
+          <a href="/collections" className="col-span-3 text-[15px] md:text-[16px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
             COLLECTIONS
           </a>
 
-          <a href="/contact" className="col-span-3 text-[15px] md:text-[17px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
+          <a href="/contact" className="col-span-3 text-[15px] md:text-[16px] tracking-[1px] md:tracking-[1.5px] hover:text-[#D6C7AA] transition-colors duration-300">
             CONTACT
           </a>
 
