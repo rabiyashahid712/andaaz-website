@@ -1,5 +1,6 @@
 
 import AnnouncementBar from "../components/Announcementbar";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -11,6 +12,8 @@ import {
 } from "lucide-react";
 
 function Home() {
+  const [slideIndex, setSlideIndex] = useState(0);
+
   const products = [
     {
       id: 1,
@@ -92,7 +95,7 @@ function Home() {
         <img
           src="/hero-image-5.png"
           alt="Men's trousers collection"
-          className="hero-image absolute inset-0 w-full h-full object-cover object-[20%_center] md:object-center"
+          className="hero-image absolute inset-0 w-full h-full object-cover object-center"
         />
 
         <div className="absolute inset-0 z-[5] bg-black/20"></div>
@@ -105,7 +108,7 @@ function Home() {
           </p>
 
           <h1 className="hero-heading text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-wide leading-tight mb-4 md:mb-5">
-            The perfect fit.
+            The perfect fit.{" "}
             <br />
             <span className="font-['Cormorant_Garamond'] italic text-[#D6C7AA] text-5xl sm:text-6xl md:text-7xl">
               everyday
@@ -113,25 +116,35 @@ function Home() {
             style.
           </h1>
 
-          <p className="text-white/85 text-xs sm:text-sm md:text-base max-w-[280px] sm:max-w-xl leading-6 md:leading-7 mb-6 md:mb-9">
+          <p className="text-white/85 text-xs sm:text-sm md:text-base max-w-[310px] sm:max-w-xl leading-6 md:leading-7 mb-6 md:mb-9">
             Discover men's trousers crafted for effortless comfort,
             refined style and a perfect fit for every occasion.
           </p>
 
-          <Link
-            to="/shop"
-            className="bg-[#D6C7AA] border border-[#D6C7AA] text-[#282828] px-7 py-4 rounded-lg text-[11px] sm:text-[12px] tracking-[1.5px] uppercase transition-all duration-300 hover:bg-transparent hover:text-white hover:border-white"
-          >
-            SHOP TROUSERS
-          </Link>
+          <div className="flex flex-wrap items-center gap-3 md:gap-4">
 
+            <Link
+              to="/shop"
+              className="bg-[#D6C7AA] border border-[#D6C7AA] text-[#282828] px-5 sm:px-7 py-3 sm:py-4 rounded-lg text-[10px] sm:text-[12px] tracking-[1px] sm:tracking-[1.5px] uppercase transition-all duration-300 hover:bg-transparent hover:text-white hover:border-white"
+            >
+              SHOP TROUSERS
+            </Link>
+
+            <Link
+              to="/shop"
+              className="border border-white/70 text-white px-5 sm:px-7 py-3 sm:py-4 rounded-lg text-[10px] sm:text-[12px] tracking-[1px] sm:tracking-[1.5px] uppercase transition-all duration-300 hover:bg-[#D6C7AA] hover:border-[#D6C7AA] hover:text-[#282828]"
+            >
+              EXPLORE COLLECTION
+            </Link>
+
+          </div>
         </div>
 
         <Navbar />
       </section>
 
       {/* JUST ARRIVED SECTION */}
-      <section className="bg-white py-12 sm:py-16 md:py-20 px-5 sm:px-6 md:px-16 lg:px-22 overflow-hidden">
+      <section className="bg-white py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-16 lg:px-22 overflow-hidden">
 
         <div className="flex items-center justify-between mb-7 sm:mb-10">
 
@@ -139,27 +152,62 @@ function Home() {
             Just arrived
           </h2>
 
-          <Link
-            to="/shop"
-            className="flex items-center gap-2 text-[9px] sm:text-[11px] tracking-[1px] sm:tracking-[1.5px] font-medium text-[#282828] border-b border-black pb-1 hover:text-[#D6C7AA] hover:border-[#D6C7AA] transition-all duration-300"
-          >
-            VIEW ALL
-          </Link>
+          <div className="flex items-center gap-2 sm:gap-3">
 
+            <Link
+              to="/shop"
+              className="flex items-center gap-2 text-[9px] sm:text-[11px] tracking-[1px] sm:tracking-[1.5px] font-medium text-[#282828] border-b border-black pb-1 hover:text-[#D6C7AA] hover:border-[#D6C7AA] transition-all duration-300"
+            >
+              VIEW ALL
+            </Link>
+
+            <button
+              onClick={() => setSlideIndex(0)}
+              disabled={slideIndex === 0}
+              className="text-[#282828] hover:text-[#D6C7AA] disabled:opacity-30 transition-all duration-300 cursor-pointer"
+              aria-label="Previous products"
+            >
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" strokeWidth="1"
+                strokeLinecap="round" strokeLinejoin="round">
+                <path d="M19 12H5" />
+                <path d="M12 19l-7-7 7-7" />
+              </svg>
+            </button>
+
+            <button
+              onClick={() => setSlideIndex(1)}
+              disabled={slideIndex === 1}
+              className="text-[#282828] hover:text-[#D6C7AA] disabled:opacity-30 transition-all duration-300 cursor-pointer"
+              aria-label="Next products"
+            >
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" strokeWidth="1"
+                strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14" />
+                <path d="M12 5l7 7-7 7" />
+              </svg>
+            </button>
+
+          </div>
         </div>
 
-        {/* PRODUCTS */}
-        <div className="w-full">
+        {/* RESPONSIVE PRODUCT CAROUSEL */}
+        <div className="overflow-hidden -mx-2">
 
-          <div className="grid grid-cols-2 gap-x-3 gap-y-6 md:flex md:w-full">
+          <div
+            className="flex w-[250%] sm:w-[166.666%] md:w-[125%] transition-transform duration-500 ease-in-out"
+            style={{
+              transform: `translateX(-${slideIndex * (100 / 5)}%)`,
+            }}
+          >
 
             {products.map((product) => (
               <div
                 key={product.id}
-                className="w-full min-w-0 md:w-1/5 md:shrink-0 md:px-1"
+                className="w-[40%] sm:w-[30%] md:w-1/5 shrink-0 px-2"
               >
 
-                {/* PRODUCT IMAGE */}
                 <div className="relative w-full aspect-[3/4] overflow-hidden bg-[#F5F5F5] group">
 
                   <Link to={`/product/${product.id}`}>
@@ -170,16 +218,15 @@ function Home() {
                     />
                   </Link>
 
-                  {/* QUICK ADD */}
                   <button
                     onClick={() => handleAddToCart(product)}
                     aria-label={`Add ${product.name} to cart`}
                     title="Add to Cart"
-                    className="absolute bottom-2 right-2 sm:bottom-4 sm:right-4 w-7 h-7 sm:w-10 sm:h-10 rounded-md bg-[#282828] text-white flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-300 hover:bg-[#D6C7AA] hover:text-[#282828] cursor-pointer"
+                    className="absolute bottom-2 right-2 sm:bottom-4 sm:right-4 w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#282828] text-white flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-300 hover:bg-[#D6C7AA] hover:text-[#282828] cursor-pointer"
                   >
                     <svg
-                      width="15"
-                      height="15"
+                      width="19"
+                      height="19"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -192,21 +239,20 @@ function Home() {
 
                 </div>
 
-                {/* PRODUCT DETAILS */}
-                <div className="pt-2 sm:pt-4">
+                <div className="pt-3 sm:pt-4">
 
                   <Link
                     to={`/product/${product.id}`}
-                    className="block text-[10px] sm:text-[12px] font-semibold uppercase text-[#282828] tracking-tight sm:tracking-wide leading-4 sm:leading-5 hover:text-[#D6C7AA] transition-colors"
+                    className="text-[10px] sm:text-[12px] font-semibold uppercase text-[#282828] tracking-wide hover:text-[#D6C7AA] transition-colors leading-5"
                   >
                     {product.name}
                   </Link>
 
-                  <p className="text-[11px] sm:text-[14px] text-[#666666] mt-1 sm:mt-2">
+                  <p className="text-xs sm:text-[14px] text-[#666666] mt-1 sm:mt-2">
                     {product.price}
                   </p>
 
-                  <p className="hidden sm:block text-[11px] text-[#888888] font-normal mt-3 sm:mt-5 tracking-wide">
+                  <p className="text-[9px] sm:text-[11px] text-[#888888] font-normal mt-3 sm:mt-5 tracking-wide">
                     Available in Color & Size
                   </p>
 
@@ -219,12 +265,11 @@ function Home() {
         </div>
       </section>
 
-      {/* THIRD SECTION - BANNERS */}
+      {/* THIRD SECTION - ZOOM BANNERS */}
       <section className="w-full pt-3 sm:pt-5 pb-0">
 
         <div className="grid grid-cols-1 md:grid-cols-2 w-full">
 
-          {/* LEFT BANNER */}
           <div className="relative h-[350px] sm:h-[450px] md:h-[550px] overflow-hidden group">
 
             <img
@@ -239,7 +284,7 @@ function Home() {
 
               <h2 className="text-white text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight mb-6 text-center">
                 Timeless
-                <span className="font-['Cormorant_Garamond'] italic font-normal mx-2 sm:mx-4 text-5xl sm:text-[60px]">
+                <span className="cormorant-italic font-normal mx-2 sm:mx-4 text-5xl sm:text-[60px]">
                   classics
                 </span>
               </h2>
@@ -254,7 +299,6 @@ function Home() {
             </div>
           </div>
 
-          {/* RIGHT BANNER */}
           <div className="relative h-[350px] sm:h-[450px] md:h-[550px] overflow-hidden group">
 
             <img
@@ -268,7 +312,7 @@ function Home() {
         </div>
       </section>
 
-      {/* ANNOUNCEMENT STRIP */}
+      {/* CREAM ANNOUNCEMENT SLIDER */}
       <section className="w-full bg-[#D6C7AA] py-6 sm:py-8 overflow-hidden mt-0">
 
         <div className="flex whitespace-nowrap animate-marquee">
@@ -278,8 +322,7 @@ function Home() {
               key={item}
               className="text-[#282828] text-xs sm:text-sm md:text-base font-medium tracking-[2px] uppercase mx-6 sm:mx-10"
             >
-              EXCLUSIVE STYLES
-              <span className="mx-5 sm:mx-8">✦</span>
+              EXCLUSIVE STYLES <span className="mx-5 sm:mx-8">✦</span>
               UNLIMITED STOCK AVAILABLE
               <span className="mx-6 sm:mx-10">✦</span>
             </p>
@@ -288,14 +331,14 @@ function Home() {
         </div>
       </section>
 
-      {/* OUR COLLECTION */}
-      <section className="w-full px-5 sm:px-6 md:px-10 lg:px-20 py-12 sm:py-16 md:py-22 bg-white">
+      {/* FOURTH SECTION - OUR COLLECTION */}
+      <section className="w-full px-4 sm:px-6 md:px-10 lg:px-20 py-12 sm:py-16 md:py-22 bg-white">
 
         <div className="flex items-center justify-between gap-3 mb-7 sm:mb-10">
 
           <h2 className="text-[#282828] text-2xl sm:text-3xl md:text-[45px] font-normal tracking-tight">
             Our
-            <span className="font-['Cormorant_Garamond'] italic font-normal mx-1 sm:mx-2 text-4xl sm:text-5xl md:text-[50px]">
+            <span className="cormorant-italic font-normal mx-1 sm:mx-2 text-4xl sm:text-5xl md:text-[50px]">
               special
             </span>
             collections
@@ -312,7 +355,6 @@ function Home() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6">
 
-          {/* MEN'S */}
           <Link to="/shop" className="group block">
             <div className="w-full aspect-[4/5] overflow-hidden bg-[#F5F5F5]">
               <img
@@ -321,13 +363,11 @@ function Home() {
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
             </div>
-
             <h3 className="text-[#282828] text-2xl md:text-[32px] text-center tracking-tight font-normal mt-4 sm:mt-5">
               Men's
             </h3>
           </Link>
 
-          {/* WOMEN'S */}
           <Link to="/shop" className="group block">
             <div className="w-full aspect-[4/5] overflow-hidden bg-[#F5F5F5]">
               <img
@@ -336,13 +376,11 @@ function Home() {
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
             </div>
-
             <h3 className="text-[#282828] text-2xl md:text-[32px] text-center tracking-tight font-normal mt-4 sm:mt-5">
               Women's
             </h3>
           </Link>
 
-          {/* BOTTOMS */}
           <Link to="/shop" className="group block sm:col-span-2 md:col-span-1">
             <div className="w-full aspect-[4/5] overflow-hidden bg-[#F5F5F5]">
               <img
@@ -351,7 +389,6 @@ function Home() {
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
             </div>
-
             <h3 className="text-[#282828] text-2xl md:text-[32px] text-center tracking-tight font-normal mt-4 sm:mt-5">
               Bottoms
             </h3>
@@ -360,7 +397,7 @@ function Home() {
         </div>
       </section>
 
-      {/* SHOPPING BENEFITS */}
+      {/* FIFTH SECTION - SHOPPING BENEFITS */}
       <section className="w-full fifth-pattern pt-14 sm:pt-20 pb-16 sm:pb-24 md:pt-25 md:pb-25 px-4 sm:px-6 text-center">
 
         <div className="max-w-[1400px] mx-auto px-2 sm:px-6 md:px-16 lg:px-22">
