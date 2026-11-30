@@ -155,8 +155,7 @@ className="w-28 sm:w-32 md:w-28 lg:w-35 h-auto object-contain"        />
 
       {/* Mobile Dropdown Menu */}
       {menuOpen && (
-        <div className="absolute top-full left-0 w-full bg-[#282828] border-t border-white/10 shadow-xl md:hidden">
-          <nav className="flex flex-col px-7 py-5">
+<div className="absolute top-full left-0 w-full max-h-[calc(100vh-80px)] overflow-y-auto bg-[#282828] border-t border-white/10 shadow-xl md:hidden">          <nav className="flex flex-col px-7 py-6">
             {navLinks.map((tab) => (
               <Link
                 key={tab}
