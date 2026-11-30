@@ -11,8 +11,6 @@ import {
 } from "lucide-react";
 
 function Home() {
-
-  // PRODUCTS
   const products = [
     {
       id: 1,
@@ -51,7 +49,7 @@ function Home() {
     },
   ];
 
-  // ADD TO CART FUNCTION
+  // ADD TO CART
   const handleAddToCart = (product) => {
     const cartItem = {
       id: product.id,
@@ -81,7 +79,6 @@ function Home() {
     }
 
     localStorage.setItem("cart", JSON.stringify(existingCart));
-
     window.dispatchEvent(new Event("storage"));
   };
 
@@ -95,7 +92,7 @@ function Home() {
         <img
           src="/hero-image-5.png"
           alt="Men's trousers collection"
-          className="hero-image absolute inset-0 w-full h-full object-cover object-[35%_center] sm:object-center"
+          className="hero-image absolute inset-0 w-full h-full object-cover object-[20%_center] md:object-center"
         />
 
         <div className="absolute inset-0 z-[5] bg-black/20"></div>
@@ -121,15 +118,12 @@ function Home() {
             refined style and a perfect fit for every occasion.
           </p>
 
-          {/* SHOP BUTTON */}
-          <div className="flex items-center">
-            <Link
-              to="/shop"
-              className="bg-[#D6C7AA] border border-[#D6C7AA] text-[#282828] px-7 py-4 rounded-lg text-[11px] sm:text-[12px] tracking-[1.5px] uppercase transition-all duration-300 hover:bg-transparent hover:text-white hover:border-white"
-            >
-              SHOP TROUSERS
-            </Link>
-          </div>
+          <Link
+            to="/shop"
+            className="bg-[#D6C7AA] border border-[#D6C7AA] text-[#282828] px-7 py-4 rounded-lg text-[11px] sm:text-[12px] tracking-[1.5px] uppercase transition-all duration-300 hover:bg-transparent hover:text-white hover:border-white"
+          >
+            SHOP TROUSERS
+          </Link>
 
         </div>
 
@@ -154,15 +148,15 @@ function Home() {
 
         </div>
 
-        {/* ALL 5 PRODUCTS */}
+        {/* PRODUCTS */}
         <div className="w-full">
 
-          <div className="flex w-full">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-6 md:flex md:w-full">
 
             {products.map((product) => (
               <div
                 key={product.id}
-                className="w-1/5 min-w-0 shrink-0 px-1"
+                className="w-full min-w-0 md:w-1/5 md:shrink-0 md:px-1"
               >
 
                 {/* PRODUCT IMAGE */}
@@ -176,12 +170,12 @@ function Home() {
                     />
                   </Link>
 
-                  {/* QUICK ADD BUTTON */}
+                  {/* QUICK ADD */}
                   <button
                     onClick={() => handleAddToCart(product)}
                     aria-label={`Add ${product.name} to cart`}
                     title="Add to Cart"
-                    className="absolute bottom-1 right-1 sm:bottom-4 sm:right-4 w-6 h-6 sm:w-10 sm:h-10 rounded-md bg-[#282828] text-white flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-300 hover:bg-[#D6C7AA] hover:text-[#282828] cursor-pointer"
+                    className="absolute bottom-2 right-2 sm:bottom-4 sm:right-4 w-7 h-7 sm:w-10 sm:h-10 rounded-md bg-[#282828] text-white flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-300 hover:bg-[#D6C7AA] hover:text-[#282828] cursor-pointer"
                   >
                     <svg
                       width="15"
@@ -203,12 +197,12 @@ function Home() {
 
                   <Link
                     to={`/product/${product.id}`}
-                    className="block text-[8px] sm:text-[12px] font-semibold uppercase text-[#282828] tracking-tight sm:tracking-wide leading-3 sm:leading-5 hover:text-[#D6C7AA] transition-colors"
+                    className="block text-[10px] sm:text-[12px] font-semibold uppercase text-[#282828] tracking-tight sm:tracking-wide leading-4 sm:leading-5 hover:text-[#D6C7AA] transition-colors"
                   >
                     {product.name}
                   </Link>
 
-                  <p className="text-[9px] sm:text-[14px] text-[#666666] mt-1 sm:mt-2">
+                  <p className="text-[11px] sm:text-[14px] text-[#666666] mt-1 sm:mt-2">
                     {product.price}
                   </p>
 
@@ -225,7 +219,7 @@ function Home() {
         </div>
       </section>
 
-      {/* THIRD SECTION - ZOOM BANNERS */}
+      {/* THIRD SECTION - BANNERS */}
       <section className="w-full pt-3 sm:pt-5 pb-0">
 
         <div className="grid grid-cols-1 md:grid-cols-2 w-full">
@@ -245,7 +239,7 @@ function Home() {
 
               <h2 className="text-white text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight mb-6 text-center">
                 Timeless
-                <span className="cormorant-italic font-normal mx-2 sm:mx-4 text-5xl sm:text-[60px]">
+                <span className="font-['Cormorant_Garamond'] italic font-normal mx-2 sm:mx-4 text-5xl sm:text-[60px]">
                   classics
                 </span>
               </h2>
@@ -274,7 +268,7 @@ function Home() {
         </div>
       </section>
 
-      {/* CREAM ANNOUNCEMENT SLIDER */}
+      {/* ANNOUNCEMENT STRIP */}
       <section className="w-full bg-[#D6C7AA] py-6 sm:py-8 overflow-hidden mt-0">
 
         <div className="flex whitespace-nowrap animate-marquee">
@@ -284,7 +278,8 @@ function Home() {
               key={item}
               className="text-[#282828] text-xs sm:text-sm md:text-base font-medium tracking-[2px] uppercase mx-6 sm:mx-10"
             >
-              EXCLUSIVE STYLES <span className="mx-5 sm:mx-8">✦</span>
+              EXCLUSIVE STYLES
+              <span className="mx-5 sm:mx-8">✦</span>
               UNLIMITED STOCK AVAILABLE
               <span className="mx-6 sm:mx-10">✦</span>
             </p>
@@ -293,14 +288,14 @@ function Home() {
         </div>
       </section>
 
-      {/* FOURTH SECTION - OUR COLLECTION */}
+      {/* OUR COLLECTION */}
       <section className="w-full px-5 sm:px-6 md:px-10 lg:px-20 py-12 sm:py-16 md:py-22 bg-white">
 
         <div className="flex items-center justify-between gap-3 mb-7 sm:mb-10">
 
           <h2 className="text-[#282828] text-2xl sm:text-3xl md:text-[45px] font-normal tracking-tight">
             Our
-            <span className="cormorant-italic font-normal mx-1 sm:mx-2 text-4xl sm:text-5xl md:text-[50px]">
+            <span className="font-['Cormorant_Garamond'] italic font-normal mx-1 sm:mx-2 text-4xl sm:text-5xl md:text-[50px]">
               special
             </span>
             collections
@@ -315,7 +310,6 @@ function Home() {
 
         </div>
 
-        {/* COLLECTION IMAGES */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6">
 
           {/* MEN'S */}
@@ -366,7 +360,7 @@ function Home() {
         </div>
       </section>
 
-      {/* FIFTH SECTION - SHOPPING BENEFITS */}
+      {/* SHOPPING BENEFITS */}
       <section className="w-full fifth-pattern pt-14 sm:pt-20 pb-16 sm:pb-24 md:pt-25 md:pb-25 px-4 sm:px-6 text-center">
 
         <div className="max-w-[1400px] mx-auto px-2 sm:px-6 md:px-16 lg:px-22">
@@ -386,18 +380,15 @@ function Home() {
 
           </div>
 
-          {/* BENEFITS */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-9 sm:gap-8">
 
             <div className="flex flex-col items-center text-center">
               <div className="text-3xl text-[#282828] mb-3 sm:mb-4">
                 <Truck size={30} strokeWidth={1.4} />
               </div>
-
               <h3 className="text-xs sm:text-sm font-medium tracking-wide text-[#282828] mb-2">
                 Free Shipping
               </h3>
-
               <p className="text-[10px] sm:text-xs text-gray-500 leading-5 sm:leading-6">
                 On orders above Rs. 3,000
               </p>
@@ -407,11 +398,9 @@ function Home() {
               <div className="text-3xl text-[#282828] mb-3 sm:mb-4">
                 <RefreshCcw size={30} strokeWidth={1.4} />
               </div>
-
               <h3 className="text-xs sm:text-sm font-medium tracking-wide text-[#282828] mb-2">
                 Easy Returns
               </h3>
-
               <p className="text-[10px] sm:text-xs text-gray-500 leading-5 sm:leading-6">
                 Hassle-free return process
               </p>
@@ -421,11 +410,9 @@ function Home() {
               <div className="text-3xl text-[#282828] mb-3 sm:mb-4">
                 <ShieldCheck size={30} strokeWidth={1.4} />
               </div>
-
               <h3 className="text-xs sm:text-sm font-medium tracking-wide text-[#282828] mb-2">
                 Secure Payments
               </h3>
-
               <p className="text-[10px] sm:text-xs text-gray-500 leading-5 sm:leading-6">
                 Safe payment experience
               </p>
@@ -435,11 +422,9 @@ function Home() {
               <div className="text-3xl text-[#282828] mb-3 sm:mb-4">
                 <Gem size={30} strokeWidth={1.4} />
               </div>
-
               <h3 className="text-xs sm:text-sm font-medium tracking-wide text-[#282828] mb-2">
                 Premium Quality
               </h3>
-
               <p className="text-[10px] sm:text-xs text-gray-500 leading-5 sm:leading-6">
                 Made for everyday comfort
               </p>
