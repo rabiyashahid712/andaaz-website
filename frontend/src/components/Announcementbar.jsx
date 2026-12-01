@@ -24,13 +24,13 @@ function AnnouncementBar() {
   }, []);
 
   return (
-    <div className="h-10 bg-black text-white flex items-center justify-center px-3">
+    <div className="h-10 bg-[#6196aa] text-[#282828] flex items-center justify-center px-3">
       <div
         key={currentIndex}
         className="flex items-center gap-2 animate-slide"
       >
         <svg
-          className="w-[17px] h-[17px] text-white shrink-0"
+          className="w-[17px] h-[17px] text-[#282828] shrink-0"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"

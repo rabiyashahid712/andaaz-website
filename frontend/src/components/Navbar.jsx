@@ -44,7 +44,7 @@ function Navbar() {
     tab === "HOME" ? "/" : `/${tab.toLowerCase()}`;
 
   return (
-    <header className="relative z-30 w-full h-20 md:h-24 flex items-center justify-between px-5 sm:px-8 md:px-10 lg:px-16 bg-[#6196aa] border-b border-white/10">
+    <header className="relative z-30 w-full h-20 md:h-24 flex items-center justify-between px-5 sm:px-8 md:px-10 lg:px-16 bg-white border-b border-white/10">
 
       {/* Mobile Menu Button */}
       <button
@@ -90,7 +90,7 @@ function Navbar() {
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
       >
         <img
-          src="/logo-transparent-cream.png"
+          src="/black-logo.png"
           alt="Store Logo"
 className="w-28 sm:w-32 md:w-28 lg:w-35 h-auto object-contain"        />
       </Link>
