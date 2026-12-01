@@ -53,7 +53,7 @@ function AnnouncementBar() {
           )}
         </svg>
 
-        <p className="text-[11px] font-medium tracking-[1.5px] text-center">
+        <p className="text-[11px] font-semibold tracking-[1.5px] text-center">
           {announcements[currentIndex].text}
         </p>
       </div>
