@@ -93,7 +93,7 @@ function Home() {
 
         {/* Mobile: model at 52% | Desktop: center (same as before) */}
         <img
-          src="/hero-image-5.png"
+          src="/image-hero.png"
           alt="Men's trousers collection"
           className="hero-image absolute inset-0 w-full h-full object-cover object-[52%_50%] sm:object-center"
         />
