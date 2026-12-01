@@ -44,7 +44,7 @@ function Navbar() {
     tab === "HOME" ? "/" : `/${tab.toLowerCase()}`;
 
   return (
-    <header className="relative z-30 w-full h-20 md:h-24 flex items-center justify-between px-5 sm:px-8 md:px-10 lg:px-16 bg-[#282828] border-b border-white/10">
+    <header className="relative z-30 w-full h-20 md:h-24 flex items-center justify-between px-5 sm:px-8 md:px-10 lg:px-16 bg-[#6196aa] border-b border-white/10">
 
       {/* Mobile Menu Button */}
       <button
